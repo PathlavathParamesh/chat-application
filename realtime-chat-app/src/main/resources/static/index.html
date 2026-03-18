@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - Real-Time Chat Application</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="user-avatar" id="currentUserAvatar">
+                        <div class="status-indicator"></div>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="currentUsername">Loading...</h3>
+                        <p>Online</p>
+                    </div>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchUsers" placeholder="Search users...">
+                </div>
+            </div>
+            
+            <div class="users-list" id="usersList">
+                <!-- Users will be dynamically loaded here -->
+            </div>
+        </div>
+        
+        <!-- Chat Area -->
+        <div class="chat-area" id="chatArea">
+            <!-- Welcome Screen (shown when no chat is selected) -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-icon">💬</div>
+                <h2>Welcome to Real-Time Chat</h2>
+                <p>Select a user from the sidebar to start chatting instantly with WebSocket-powered messaging</p>
+            </div>
+            
+            <!-- Active Chat (hidden initially) -->
+            <div id="activeChat" class="hidden">
+                <div class="chat-header">
+                    <div class="chat-header-info">
+                        <div class="chat-header-avatar" id="chatUserAvatar"></div>
+                        <div class="chat-header-details">
+                            <h3 id="chatUsername">User</h3>
+                            <p id="chatUserStatus">Offline</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-actions">
+                        <button class="icon-btn" title="Logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Messages will be dynamically loaded here -->
+                </div>
+                
+                <button class="scroll-to-bottom" id="scrollToBottom">
+                    <i class="fas fa-arrow-down"></i>
+                </button>
+                
+                <div class="message-input-container">
+                    <div class="message-input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            class="message-input" 
+                            placeholder="Type a message..."
+                            rows="1"
+                        ></textarea>
+                        
+                        <div class="input-actions">
+                            <input type="file" id="fileInput" accept="*/*" style="display: none;">
+                            <button class="action-btn" id="attachFileBtn" title="Attach file">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            
+                            <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                            <button class="action-btn" id="attachImageBtn" title="Attach image">
+                                <i class="fas fa-image"></i>
+                            </button>
+                            
+                            <button class="action-btn send-btn" id="sendBtn" title="Send message">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SockJS and STOMP -->
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    
+    <!-- Main Chat JavaScript -->
+    <script src="/js/chat.js"></script>
+</body>
+</html>
